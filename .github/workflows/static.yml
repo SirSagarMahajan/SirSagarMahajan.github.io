@@ -50,10 +50,10 @@ jobs:
             const reset = () => { field.hidden = true; status.textContent = ''; };
             select.onchange = reset;
             copy.onclick = async () => {
-              field.value = select.value;
+              field.value = select.value; field.hidden = false; field.select();
               try {
                 await navigator.clipboard.writeText(field.value);
-                status.textContent = ' Link copied. Paste it in Incognito.';
+                status.textContent = ' Paste in Incognito. If needed, copy the selected link manually.';
               } catch {
                 field.hidden = false; field.select();
                 status.textContent = ' Copy the selected link manually.';

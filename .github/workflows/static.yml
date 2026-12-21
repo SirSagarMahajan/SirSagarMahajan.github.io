@@ -39,9 +39,6 @@ jobs:
           from pathlib import Path
           page = Path('index.html')
           html = page.read_bytes()
-          pos = html.lower().rfind(b'</body>')
-          if pos < 0:
-              raise ValueError('Missing closing body tag')
           patch = '''<script>
           (() => {
             const files = document.getElementById('files');
@@ -80,7 +77,7 @@ jobs:
             refresh();
           })();
           </script>'''
-          page.write_bytes(html[:pos] + patch.encode() + html[pos:])
+          page.write_bytes(html + patch.encode())
           PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

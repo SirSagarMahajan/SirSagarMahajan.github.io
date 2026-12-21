@@ -33,6 +33,55 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Add Google account fallback to student downloads
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path('index.html')
+          html = page.read_bytes()
+          pos = html.lower().rfind(b'</body>')
+          if pos < 0:
+              raise ValueError('Missing closing body tag')
+          patch = '''<script>
+          (() => {
+            const files = document.getElementById('files');
+            if (!files) return;
+            const help = document.createElement('details');
+            help.style.cssText = 'margin:10px 0;font-size:14px;line-height:1.5';
+            help.innerHTML = '<summary style="cursor:pointer;font-weight:600">Multiple Google accounts or a Drive error?</summary><p>Verify uses your default Google account. If Google says it cannot open the file, select your file below, copy its link and paste it in a new Incognito window (Ctrl + Shift + N on Windows). Sign in with just one Google account and complete verification.</p><select aria-label="File to verify" style="max-width:100%;padding:6px"></select> <button type="button" style="padding:6px;cursor:pointer">Copy link</button><input aria-label="Verification link" readonly hidden style="width:100%"><span role="status"></span>';
+            const [select, copy, field, status] = help.querySelectorAll('select,button,input,span');
+            const reset = () => { field.hidden = true; status.textContent = ''; };
+            select.onchange = reset;
+            copy.onclick = async () => {
+              field.value = select.value;
+              try {
+                await navigator.clipboard.writeText(field.value);
+                status.textContent = ' Link copied. Paste it in Incognito.';
+              } catch {
+                field.hidden = false; field.select();
+                status.textContent = ' Copy the selected link manually.';
+              }
+            };
+            function refresh() {
+              reset(); help.open = false; select.replaceChildren();
+              for (const a of files.querySelectorAll('a[href^="https://script.google.com/macros/s/"]')) {
+                const url = new URL(a.href);
+                const path = url.searchParams.get('path');
+                if (!path) continue;
+                url.searchParams.delete('authuser');
+                select.add(new Option(path.split('/').pop(), url.href));
+                url.searchParams.set('authuser', '0');
+                a.href = url.href;
+              }
+              help.hidden = !select.length;
+            }
+            files.before(help);
+            new MutationObserver(refresh).observe(files, {childList:true, subtree:true});
+            refresh();
+          })();
+          </script>'''
+          page.write_bytes(html[:pos] + patch.encode() + html[pos:])
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

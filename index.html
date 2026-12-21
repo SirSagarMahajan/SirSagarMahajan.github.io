@@ -475,7 +475,7 @@ document.querySelectorAll('.paper').forEach(x=>x.hidden=el.textContent!=='All'&&
 <p>GoatCounter receives requests for site visits, subject opens, document views and CV download clicks. Requests include network and browser information. Search terms and document contents stay out of these events.</p>
 <p><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter privacy policy ↗</a></p>
 <button id="smOpt"></button><button id="smClose">Close</button></dialog>
-<dialog id="panel" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Close" onclick="this.closest('dialog').close()" data-icon="close"></button></div><p id="status" role="status"></p><div id="recent" hidden></div><div id="files"></div><a id="repo" target="_blank" rel="noopener">Open repository ↗</a></dialog>
+<dialog id="panel" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Close" onclick="this.closest('dialog').close()" data-icon="close"></button></div><p id="status" role="status"></p><div id="recent" hidden></div><div id="files"></div><small>Downloads require Google sign-in. Your name, college, verified email and 10-digit mobile number are recorded privately by Prof. Sagar Mahajan. No SMS verification.</small></dialog>
 <dialog id="viewer" aria-labelledby="docTitle"><div class="row"><h3 id="docTitle"></h3><button data-icon="close" aria-label="Close preview" onclick="$('viewer').close()"></button></div><p id="load" role="status"></p><iframe title="PDF preview" hidden></iframe><div class="row"><a id="openPdf" target="_blank" rel="noopener">Open PDF ↗</a><a id="savePdf">Download PDF ↓</a></div></dialog>
 <script>
 const paths={menu:'M3 6h18M3 12h18M3 18h18',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',cap:'M1 9l11-6 11 6-11 6L1 9M5 12v5q7 6 14 0v-5M22 10v8',bag:'M2 7h20v14H2zM8 7V3h8v4M2 12q10 4 20 0M12 13v3',copy:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M15 9a4.3 4.3 0 1 0 0 6',building:'M2 21h20M5 21V3h10v18M15 9h5v12M8 7h1m2 0h1M8 11h1m2 0h1M8 15h1m2 0h1',chart:'M3 3v18h18M7 16v-4m5 4V8m5 8V4',check:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',tree:'M9 2h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 7v5M5 16v-4h14v4',code:'M7 6 1 12l6 6M17 6l6 6-6 6M14 3l-4 18',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',save:'M5 3h14v18l-7-5-7 5Z',mail:'M2 4h20v16H2zM2 5l10 8L22 5',play:'M2 6q0-3 4-3h12q4 0 4 3v12q0 3-4 3H6q-4 0-4-3zM10 8l6 4-6 4Z',book:'M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',close:'M5 5l14 14M5 19 19 5',arrow:'M3 12h17m-6-6 6 6-6 6'};
@@ -569,26 +569,9 @@ function render(paths,s,offline){
  const types=Object.keys(g).filter(k=>!['title','number'].includes(k)).sort().reverse();
  for(const type of types){
  const path=g[type],file=path.split('/').pop();
- const ref=units[s.key]?'refs/heads/main':'HEAD';const url='https://github.com/SirSagarMahajan/'+encodeURIComponent(s.repo)+'/raw/'+ref+'/'+path.split('/').map(encodeURIComponent).join('/');
- const a=add(ops,'a',type.toUpperCase(),type);a.href=type==='pdf'?url+'?download=1':url;a.download=file;a.title='Download '+file;a.setAttribute('aria-label',a.title);a.insertAdjacentHTML('afterbegin',down);
- const raw=url.replace('github.com/','raw.githubusercontent.com/').replace('/raw/','/');
- a.onclick=async e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey)return;
- e.preventDefault();if(a.ariaBusy==='true')return;
- const label=a.innerHTML;a.ariaBusy='true';a.textContent='Loading…';
- try{
- const response=await fetch(raw,{signal:AbortSignal.timeout(90000)});
- if(!response.ok)throw Error();
- const data=await response.blob();if(!data.size)throw Error();
- const temp=document.createElement('a');temp.href=URL.createObjectURL(data);temp.download=file;
- ops.append(temp);temp.click();temp.remove();setTimeout(()=>URL.revokeObjectURL(temp.href),60000)
- }catch{a.onclick=null;a.title='Use the direct file link';a.target='_blank';a.rel='noopener';a.innerHTML='Open '+type.toUpperCase();return}
- finally{a.ariaBusy='false'}
- a.innerHTML=label
- };
- if(type==='pdf'){
- const btn=add(ops,'button','Preview');btn.setAttribute('aria-label','Preview '+g.title);btn.onclick=()=>preview(raw,file,g.title)
- }
+ const a=add(ops,'a',type.toUpperCase()+' · Verify',type);
+ a.href='https://script.google.com/macros/s/AKfycbzu6Fl5Uk1LVulid_SFBn8HneggGO4UraSIZQxT8mnR5DLEahQq5BSwtp8H37a075aE/exec?'+new URLSearchParams({course:s.key,path});
+ a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Verify and download '+file);
  }
  }
 }
@@ -614,7 +597,7 @@ async function recent(api,s,n,paths){
 }
 async function openCourse(s){window.smAnalytics?.('subject-'+s.key,s.title);
  const n=++serial,repo='SirSagarMahajan/'+encodeURIComponent(s.repo),api='https://api.github.com/repos/'+repo;
- $('repo').href='https://github.com/'+repo;$('title').textContent=s.title;$('recent').hidden=true;$('files').replaceChildren();$('panel').showModal();
+ $('title').textContent=s.title;$('recent').hidden=true;$('files').replaceChildren();$('panel').showModal();
  const old=cache.get(s.repo),fallback=old?.paths||known(s.key);
  if(fallback.length)render(fallback,s,false);else $('status').textContent='Checking for course materials…';
  if(old?.paths.length&&Date.now()-old.at<60000){if(old.recent){$('recent').textContent=old.recent;$('recent').hidden=false}return}
@@ -626,7 +609,7 @@ async function openCourse(s){window.smAnalytics?.('subject-'+s.key,s.title);
  if(!paths.length){$('files').replaceChildren();$('status').textContent='No course files uploaded yet.';return}
  if(JSON.stringify(paths)!==JSON.stringify(fallback))render(paths,s,false);
  recent(api,s,n,paths)
- }catch{if(n!==serial)return;if(fallback.length)render(fallback,s,true);else $('status').textContent='Could not load files. Open the repository below to browse the materials.'}
+ }catch{if(n!==serial)return;if(fallback.length)render(fallback,s,true);else $('status').textContent='Could not load files. Please retry later.'}
 }
 
 function toggleNav(on){$('links').classList.toggle('expanded',on);$('menu').setAttribute('aria-expanded',on)}

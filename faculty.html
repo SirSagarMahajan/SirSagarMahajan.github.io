@@ -450,7 +450,7 @@ new IntersectionObserver(([e])=>{visible=e.isIntersecting;restart()}).observe(st
 <p class="dept">Computer Science &amp; Engineering (Artificial Intelligence)</p>
 <p class="inst">G H Raisoni College of Engineering and Management, Pune</p>
 <p class="intro">I teach students how to test software, read data and build systems. My examples come from <span id="years">16+ years</span> in industry and academia.</p>
-<div class="buttons"><a data-icon="book" href="#library">Student library</a><a href="campus.html">Campus tools</a><a href="learn.html">Practice lab ↗</a><a data-icon="download" href="sagar-cv-v2.pdf" download="Sagar_Mahajan_Academic_CV.pdf">Download CV</a><a href="./">SAGARVERSE</a></div><div class="heroSocial" role="group" aria-label="Connect with Sagar Mahajan">
+<div class="buttons"><a data-icon="book" href="#library">Student library</a><a href="campus.html">Campus tools</a><a href="./#study">Learning Hub</a><a href="learn.html">Practice lab ↗</a><a data-icon="download" href="sagar-cv-v2.pdf" download="Sagar_Mahajan_Academic_CV.pdf">Download CV</a><a href="./">SAGARVERSE</a></div><div class="heroSocial" role="group" aria-label="Connect with Sagar Mahajan">
 <a href="https://www.youtube.com/@SirSagarMahajan" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="0" y="4" width="24" height="16" rx="5" fill="#ff2334"/><path d="M10 8v8l7-4z" fill="white"/></svg>YouTube</a>
 <a href="https://github.com/SirSagarMahajan" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.1.81-.26.81-.57v-2.2c-3.3.72-4-1.4-4-1.4-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.72.08-.72 1.19.08 1.82 1.22 1.82 1.22 1.06 1.81 2.78 1.29 3.46.99.1-.76.41-1.29.75-1.58-2.64-.3-5.4-1.32-5.4-5.87 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.15 0 0 1-.32 3.26 1.22a11.35 11.35 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.66 1.65.24 2.85.12 3.15.76.83 1.22 1.89 1.22 3.19 0 4.56-2.77 5.56-5.41 5.86.43.37.8 1.09.8 2.2v3.22c0 .32.21.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg>GitHub</a>
 <a href="mailto:sirsagarmahajan@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8ce4d4" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a></div>
@@ -536,7 +536,7 @@ document.querySelectorAll('.paper').forEach(x=>x.hidden=el.textContent!=='All'&&
 <p>GoatCounter receives requests for site visits, subject opens, document views and CV download clicks. Requests include network and browser information. Search terms and document contents stay out of these events.</p>
 <p><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter privacy policy ↗</a></p>
 <button id="smOpt"></button><button id="smClose">Close</button></dialog>
-<dialog id="panel" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Close" onclick="this.closest('dialog').close()" data-icon="close"></button></div><p id="status" role="status"></p><div id="recent" hidden></div><div id="files"></div><small>PPT, PPTX and PDF download directly. Only other formats require Google sign-in. For those files, your name, college, verified email and 10-digit mobile number are recorded privately by Prof. Sagar Mahajan. No SMS verification.</small></dialog>
+<dialog id="panel" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Close" onclick="this.closest('dialog').close()" data-icon="close"></button></div><p id="status" role="status"></p><div id="recent" hidden></div><div id="files"></div><small>Course downloads are free. No sign-in or form required. <a href="./#study">Open Learning Hub</a></small></dialog>
 <dialog id="viewer" aria-labelledby="docTitle"><div class="row"><h3 id="docTitle"></h3><button data-icon="close" aria-label="Close preview" onclick="$('viewer').close()"></button></div><p id="load" role="status"></p><iframe title="PDF preview" hidden></iframe><div class="row"><a id="openPdf" target="_blank" rel="noopener">Open PDF ↗</a><a id="savePdf">Download PDF ↓</a></div></dialog>
 <script>
 const paths={menu:'M3 6h18M3 12h18M3 18h18',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',cap:'M1 9l11-6 11 6-11 6L1 9M5 12v5q7 6 14 0v-5M22 10v8',bag:'M2 7h20v14H2zM8 7V3h8v4M2 12q10 4 20 0M12 13v3',copy:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M15 9a4.3 4.3 0 1 0 0 6',building:'M2 21h20M5 21V3h10v18M15 9h5v12M8 7h1m2 0h1M8 11h1m2 0h1M8 15h1m2 0h1',chart:'M3 3v18h18M7 16v-4m5 4V8m5 8V4',check:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',tree:'M9 2h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 7v5M5 16v-4h14v4',code:'M7 6 1 12l6 6M17 6l6 6-6 6M14 3l-4 18',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',save:'M5 3h14v18l-7-5-7 5Z',mail:'M2 4h20v16H2zM2 5l10 8L22 5',play:'M2 6q0-3 4-3h12q4 0 4 3v12q0 3-4 3H6q-4 0-4-3zM10 8l6 4-6 4Z',book:'M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',close:'M5 5l14 14M5 19 19 5',arrow:'M3 12h17m-6-6 6 6-6 6'};
@@ -567,9 +567,9 @@ function theme(dark){
 try{theme(localStorage.getItem('sm-mode')==='dark')}catch{theme(false)}
 $('mode').onclick=()=>{theme(!document.documentElement.classList.contains('dark'));try{localStorage.setItem('sm-mode',document.documentElement.classList.contains('dark')?'dark':'light')}catch{}};
 const publicCourseRepos={dv:'23UAIOEL2401X-Data-Visualization',stqa:'23UAIOEL3602X-STQA',dsa:'DSA-for-Mechanical',se:'Software-Engineering-'};
-const directFile=path=>/\.(pptx?|pdf)$/i.test(path);
+const directFile=path=>allowed.test(path);
 function courseLink(key,path,handler){
- if(!directFile(path))return handler+new URLSearchParams({course:key,path});
+
  return 'https://raw.githubusercontent.com/SirSagarMahajan/'+publicCourseRepos[key]+'/main/'+path.split('/').map(encodeURIComponent).join('/')
 }
 document.addEventListener('click',async event=>{
@@ -584,7 +584,7 @@ document.addEventListener('click',async event=>{
  let file;
  try{const res=await fetch(a.href,{credentials:'omit',signal:abort.signal});if(!res.ok)throw Error();file=await res.blob()}finally{clearTimeout(timeout)}
  const bytes=new Uint8Array(await file.slice(0,5).arrayBuffer());
- if(!file.size||!(bytes[0]===37&&bytes[1]===80||bytes[0]===80&&bytes[1]===75||bytes[0]===208&&bytes[1]===207))throw Error();
+ if(!file.size||!(!/\.(pdf|pptx?)$/i.test(name)||bytes[0]===37&&bytes[1]===80||bytes[0]===80&&bytes[1]===75||bytes[0]===208&&bytes[1]===207))throw Error();
  const temp=document.createElement('a');temp.href=URL.createObjectURL(file);temp.download=name;a.parentElement.append(temp);temp.click();temp.remove();setTimeout(()=>URL.revokeObjectURL(temp.href),60000)
  }catch{
  const help=document.createElement('a');help.className='retryFile';help.href=a.href.replace('raw.githubusercontent.com/','github.com/').replace('/main/','/blob/main/');help.target='_blank';help.rel='noopener noreferrer';help.textContent='Open '+old+' on GitHub';help.style.cssText='white-space:normal;font-size:13px;max-width:155px';a.after(help)
@@ -655,9 +655,9 @@ function render(paths,s,offline){
  const types=Object.keys(g).filter(k=>!['title','number'].includes(k)).sort().reverse();
  for(const type of types){
  const path=g[type],file=path.split('/').pop();
- const a=add(ops,'a',type.toUpperCase()+(directFile(path)?'':' · Verify'),type);
- a.href=courseLink(s.key,path,'https://script.google.com/macros/s/AKfycbzu6Fl5Uk1LVulid_SFBn8HneggGO4UraSIZQxT8mnR5DLEahQq5BSwtp8H37a075aE/exec?authuser=0&');
- a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(directFile(path)?'Download ':'Verify and download ')+file);
+ const a=add(ops,'a',type.toUpperCase(),type);
+ a.href=courseLink(s.key,path);
+ a.rel='noopener noreferrer';a.setAttribute('aria-label','Download '+file);
  }
  }
 }

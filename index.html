@@ -30,7 +30,7 @@ const values=[total,education,industry];
 const display=(root,full)=>root.querySelectorAll('.xpstrip dd').forEach((el,i)=>{let n=values[i],y=Math.floor(n/12),m=n%12;el.innerHTML=y+(!full&&m?'+':'')+' <span>yrs</span>'+(full&&m?' '+m+' <span>mo</span>':'');el.title=y+' years '+m+' months'});
 display(document.querySelector('.intro'),false);display(document.getElementById('faculty0').content,true);
 })();
-</script><script src="courses.js?v=study-6"></script><script src=connect.js></script><script src=faculty.js></script><script src=water.js></script><script src=sea.js></script><script src=inside.js></script><dialog class="wide" id="smNotice" aria-labelledby="smHeading"><h2 id="smHeading">Site visits</h2>
+</script><script src="courses.js?v=study-6"></script><script src=connect.js></script><script src="faculty.js?v=taskflow-1"></script><script src=water.js></script><script src=sea.js></script><script src=inside.js></script><dialog class="wide" id="smNotice" aria-labelledby="smHeading"><h2 id="smHeading">Site visits</h2>
 <p>This counter shows homepage visits since 16 December 2026. Subject and document clicks are counted separately. A dash means the count is unavailable. Return visits can count again. Totals may take several hours to update.</p>
 <p>GoatCounter receives requests for site visits, subject opens, document views and CV download clicks. Requests include network and browser information. Search terms and document contents stay out of these events.</p>
 <p><a href="https://www.goatcounter.com/help/privacy" rel="noopener noreferrer">GoatCounter privacy policy ↗</a></p>
